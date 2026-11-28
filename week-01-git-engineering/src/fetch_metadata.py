@@ -1,4 +1,4 @@
-﻿"""
+"""
 fetch_metadata.py - System & Environment Diagnostic Script
 Data Science Club (DSC KLE) - Sprint Challenge Week 1
 """
@@ -9,9 +9,6 @@ import platform
 from datetime import datetime, timezone
 import json
 
-# ==============================================================================
-# RECRUIT METADATA
-# ==============================================================================
 STUDENT_USN = "01FE26BCS027"
 STUDENT_NAME = "Chetana"
 BRANCH = "CSE"
@@ -37,7 +34,7 @@ def collect_environment_metadata() -> dict:
             "python_executable": sys.executable,
             "os_platform": platform.platform(),
             "architecture": platform.machine(),
-            "in_virtual_env": is_in_venv,
+            "in_virtualenv": is_in_venv,
             "timestamp_utc": datetime.now(timezone.utc).isoformat()
         }
     }
@@ -51,13 +48,13 @@ def main():
 
     data = collect_environment_metadata()
 
-    if "XXXX" in data["student"]["usn"] or data["student"]["name"] == "Your Full Name":
+    if "XXXX" in data["student"]["usn"] or data["student"]["name"] == "Chetana":
         print("\n[!] WARNING: Please update STUDENT_USN and STUDENT_NAME in src/fetch_metadata.py!")
     else:
         print(f"\n[OK] Registered to: {data['student']['name']} ({data['student']['usn']})")
 
     print(f"[OK] Python: {data['environment']['python_version']} on {data['environment']['os_platform']}")
-    print(f"[OK] Virtual Environment Active: {data['environment']['in_virtual_env']}")
+    print(f"[OK] Virtual Environment Active: {data['environment']['in_virtualenv']}")
     print("\nFull System Metadata Payload:")
     print(json.dumps(data, indent=2))
 
