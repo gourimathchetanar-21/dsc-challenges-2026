@@ -5,6 +5,7 @@ Student USN: 01FE26BCS027
 
 import hashlib
 import math
+import random
 import timeit
 import numpy as np
 
@@ -31,13 +32,13 @@ def euclidean_numpy_norm(a: np.ndarray, b: np.ndarray) -> float:
 
 def run_benchmark(n_elements: int = 10_000_000, repeats: int = 5) -> dict:
     seed = usn_to_seed("01FE26BCS027")
-    rng = np.random.default_rng(seed)
+    rng = random.Random(seed)
 
-    arr_a = rng.random(n_elements, dtype=np.float64)
-    arr_b = rng.random(n_elements, dtype=np.float64)
+    list_a = [rng.random() for _ in range(n_elements)]
+    list_b = [rng.random() for _ in range(n_elements)]
 
-    list_a = arr_a.tolist()
-    list_b = arr_b.tolist()
+    arr_a = np.asarray(list_a, dtype=np.float64)
+    arr_b = np.asarray(list_b, dtype=np.float64)
 
     # Verify mathematical equivalence
     dist_py = euclidean_python_loop(list_a, list_b)
@@ -62,12 +63,12 @@ def run_benchmark(n_elements: int = 10_000_000, repeats: int = 5) -> dict:
     best_np = min(np_times)
     speedup = best_py / best_np
 
-    print(f"Student USN Seed : 01FE26BCS027 (seed={seed})")
-    print(f"Vector Length    : {n_elements:,} float64 elements")
-    print(f"Distance (Py)    : {dist_py:.10f}")
-    print(f"Distance (NumPy) : {dist_np:.10f}")
-    print(f"Pure Python Loop : {best_py * 1000:.2f} ms (best of {repeats})")
-    print(f"np.linalg.norm() : {best_np * 1000:.2f} ms (best of {repeats})")
+    print(f"Student USN Seed  : 01FE26BCS027 (seed={seed})")
+    print(f"Vector Length     : {n_elements:,} float64 elements")
+    print(f"Distance (Py)     : {dist_py:.10f}")
+    print(f"Distance (NumPy)  : {dist_np:.10f}")
+    print(f"Pure Python Loop  : {best_py * 1000:.2f} ms (best of {repeats})")
+    print(f"np.linalg.norm()  : {best_np * 1000:.2f} ms (best of {repeats})")
     print(f"Vectorized Speedup: {speedup:.2f}x faster")
 
     return {
